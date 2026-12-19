@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "node scripts/check-entries.mjs && vite build",
+    "build": "node -e \"const fs=require('fs');const need=['src/router.tsx','src/routeTree.gen.ts','src/routes/__root.tsx'];const miss=need.filter(f=>!fs.existsSync(f));if(miss.length){console.error('\\n[check] Arquivos ausentes no checkout: '+miss.join(', '));console.error('[check] cwd='+process.cwd());console.error('[check] src/ contem: '+(fs.existsSync('src')?fs.readdirSync('src').join(', '):'(pasta src nao existe)'));process.exit(1)}else{console.log('[check] OK')}\" && vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
